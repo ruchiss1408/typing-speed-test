@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Typing Speed Test</title>
+    <link rel="stylesheet" href="style.css" />
+
+<body>
+    <main class="app">
+        <header>
+            <h1>Typing Speed Test</h1>
+            <button id="restart">Restart</button>
+        </header>
+        <div class="stats">
+            <div>
+                <span class="label">Time</span>
+                <span id="timer">30</span>
+            </div>
+            <div>
+                <span class="label">WPM</span>
+                <span id="wpm">0</span>
+            </div>
+            <div>
+                <span class="label">Accuracy</span>
+                <span id="accuracy">100%</span>
+            </div>
+        </div>
+        <div id="passage" class="passage" tabindex="0"></div>
+        <section id="results" class="results hidden"></section>
+    </main>
+      <script src="script.js"></script>
+</body>
