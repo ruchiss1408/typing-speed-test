@@ -14,6 +14,17 @@ text.split("").forEach((char, i) => {
 
 let position = 0;
 document.addEventListener("keydown", (e) => {
-    e.preventDefault();
+    if (e.key.length !== 1) {
+        e.preventDefault();
+        return;
+    }
+    const current = span_arr[position];
+
+    if (e.key === text[position]) {
+        current.classList.add("correct");
+    } 
+    else {
+        current.classList.add("wrong");
+    }
     console.log(e.key, text[position] === e.key, text[position]);
 });
