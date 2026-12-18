@@ -1,7 +1,7 @@
 
 body {
   background: #52565d;
-  color: #99a3b3;
+  color: #ffd6e8;
   font-family: "Roboto Mono", monospace;
   display: flex;
   justify-content: center;
@@ -31,7 +31,7 @@ main {
   top: 0.15em;
   height: 1.2em;
   width: 2px;
-  background: #cfbaff;
+  background: #f6c4e4;
   animation: blink 1s infinite;
 }
 
