@@ -43,6 +43,29 @@ function buildPrompt() {
 }
 
 function handle_key(e) {
+
+    if (e.key === " ") {
+        e.preventDefault();
+
+        if (position < spans.length) {
+            spans[position].classList.remove("cursor");
+        }
+
+        //move position forward until we land on the space character itself,
+        //then one more step past it, to the first letter of the next word
+
+        while (position < spans.length && text[position] !== " ") {
+            position++;
+        }
+        position++;
+        //step past the space itself
+        if (position < spans.length) {
+            spans[position].classList.add("cursor");
+        }
+
+        return;
+    }
+
     if (e.key === "Backspace") {
         e.preventDefault();
         if (position === 0) {
@@ -84,6 +107,7 @@ function handle_key(e) {
     if (position < spans.length) {
         spans[position].classList.add("cursor");
     }
+
 }
 buildPrompt();
 document.addEventListener("keydown", handle_key);
