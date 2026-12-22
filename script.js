@@ -9,19 +9,40 @@ const spans = [];
 //index of the next character the user should type
 let position = 0;
 
-function buildPrompt(){
-text.split("").forEach((char, i) => {
-    const span = document.createElement("span");
-    span.textContent = char;
-    spans.push(span);
-    if (i === 0) {
-        span.classList.add("cursor");
-    }
-    promptEl.appendChild(span);
-});
+function buildPrompt() {
+
+    const words = text.split(" ");
+
+    words.forEach((word, wordIndex) => {
+
+        const wordEl = document.createElement("span");
+        wordEl.classList.add("word");
+
+        word.split("").forEach((char, letterIndex) => {
+            const span = document.createElement("span");
+            span.textContent = char;
+            spans.push(span);
+
+            if (wordIndex === 0 && letterIndex === 0) {
+                span.classList.add("cursor");
+            }
+
+            wordEl.appendChild(span);
+        });
+
+        promptEl.appendChild(wordEl);
+
+        if (wordIndex < words.length - 1) {
+            const spaceSpan = document.createElement("span");
+            spaceSpan.textContent = " ";
+            spans.push(spaceSpan);
+            promptEl.appendChild(spaceSpan);
+        }
+    });
+
 }
 
-function handle_key(e){
+function handle_key(e) {
     if (e.key === "Backspace") {
         e.preventDefault();
         if (position === 0) {
@@ -65,4 +86,4 @@ function handle_key(e){
     }
 }
 buildPrompt();
-document.addEventListener("keydown",handle_key);
+document.addEventListener("keydown", handle_key);
