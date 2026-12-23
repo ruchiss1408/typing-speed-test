@@ -70,3 +70,12 @@ main {
 .wrong{
     color: #ffa4a4;
 }
+
+.char.extra {
+    color: var(--wrong, #f87171);
+    text-decoration: underline;
+}
+
+.extra {
+    color: #a0a0a0;
+}

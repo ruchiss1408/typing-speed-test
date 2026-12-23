@@ -1,4 +1,4 @@
-const text = "the quick brown fox jumps over the lazy dog";
+let text = "the quick brown fox jumps over the lazy dog";
 
 //the box on the page that holds the letter spans
 const promptEl = document.getElementById("prompt");
@@ -53,7 +53,6 @@ function handle_key(e) {
 
         //move position forward until we land on the space character itself,
         //then one more step past it, to the first letter of the next word
-
         while (position < spans.length && text[position] !== " ") {
             position++;
         }
@@ -76,13 +75,53 @@ function handle_key(e) {
         }
         position--;
 
-        spans[position].classList.remove("correct", "wrong");
+        //if we're backspacing onto an extra letter, remove it completely
+        if (spans[position].classList.contains("extra")) {
+            spans[position].remove();          //removes it from the page
+            spans.splice(position, 1);          // emoves it from our tracking array
+            text = text.slice(0, position) + text.slice(position + 1); //removes it from text
+            //position now correctly points at the letter before the removed one
+        }
+        else {
+            spans[position].classList.remove("correct", "wrong");
+        }
+
         spans[position].classList.add("cursor");
         return;
-
+    }
+    if (e.key.length !== 1) {
+        return;
     }
 
-    if (e.key.length !== 1) {
+    // Extra letter: the user is still typing but has already filled this word
+    // Extra letter: user has typed more letters than the word contains
+    if (text[position] === " ") {
+
+        const extraSpan = document.createElement("span");
+        extraSpan.textContent = e.key;
+        extraSpan.className = "char extra";
+
+        // Find the current word
+        const wordEl = spans[position - 1].parentElement;
+
+        // Display the extra letter after the word
+        wordEl.appendChild(extraSpan);
+
+        spans.splice(position, 0, extraSpan);
+        text = text.slice(0, position) + e.key + text.slice(position);
+
+        e.preventDefault();
+
+        //count this extra letter
+        totalKeystrokes++;
+
+        spans[position].classList.remove("cursor");
+        position++;
+
+        if (position < spans.length) {
+            spans[position].classList.add("cursor");
+        }
+
         return;
     }
 
@@ -108,6 +147,16 @@ function handle_key(e) {
         spans[position].classList.add("cursor");
     }
 
+}
+
+//given a position, find the index of the next space character at or after it.
+//if there's no space (end of text), returns spans.length.
+function endOfWord(fromPosition) {
+    let i = fromPosition;
+    while (i < spans.length && text[i] !== " ") {
+        i++;
+    }
+    return i;
 }
 buildPrompt();
 document.addEventListener("keydown", handle_key);
