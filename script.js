@@ -1,4 +1,20 @@
-let text = "the quick brown fox jumps over the lazy dog";
+//pool of words to randomly generate the prompt from
+const WORD_BANK = ["the", "of", "and", "to", "in", "is", "you", "that", "it", "he",
+    "was", "for", "on", "are", "as", "with", "his", "they", "at", "be",
+    "this", "have", "from", "or", "one", "had", "by", "word", "but", "not",
+    "what", "all", "were", "we", "when", "your", "can", "said", "there", "use",
+    "keyboard", "browser", "function", "variable", "practice", "progress", "simple"];
+
+function randomWords(count) {
+    const words = [];
+    for (let i = 0; i < count; i++) {
+        const index = Math.floor(Math.random() * WORD_BANK.length);
+        words.push(WORD_BANK[index]);
+    }
+    return words.join(" ");
+}
+
+let text = randomWords(50);
 
 //the box on the page that holds the letter spans
 const promptEl = document.getElementById("prompt");
@@ -114,7 +130,7 @@ function handle_key(e) {
         e.preventDefault();
 
         //ount this extra letter
-        totalKeystrokes++; 
+        totalKeystrokes++;
 
         spans[position].classList.remove("cursor");
         position++;
