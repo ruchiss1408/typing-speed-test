@@ -8,6 +8,7 @@ const spans = [];
 
 //index of the next character the user should type
 let position = 0;
+let totalKeystrokes = 0;
 
 function buildPrompt() {
 
@@ -112,12 +113,11 @@ function handle_key(e) {
 
         e.preventDefault();
 
-        //count this extra letter
-        totalKeystrokes++;
+        //ount this extra letter
+        totalKeystrokes++; 
 
         spans[position].classList.remove("cursor");
         position++;
-
         if (position < spans.length) {
             spans[position].classList.add("cursor");
         }
