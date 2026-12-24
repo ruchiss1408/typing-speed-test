@@ -26,6 +26,13 @@ const spans = [];
 let position = 0;
 let totalKeystrokes = 0;
 
+const time_limit = 30; // seconds
+let correctKeystrokes = 0;
+let started = false;
+let startTime = 0;
+let timerId = null;
+let finished = false;
+
 function buildPrompt() {
 
     const words = text.split(" ");
