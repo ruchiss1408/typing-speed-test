@@ -117,6 +117,10 @@ function handle_key(e) {
         return;
     }
 
+    if (!started) {
+        startTimer();
+    }
+
     // Extra letter: the user is still typing but has already filled this word
     // Extra letter: user has typed more letters than the word contains
     if (text[position] === " ") {
@@ -181,5 +185,28 @@ function endOfWord(fromPosition) {
     }
     return i;
 }
+
+//coutdown function added for timer
+function startTimer() {
+    started = true;
+    startTime = Date.now();
+    timerId = setInterval(tick, 100);
+}
+
+function tick() {
+    const elapsedMs = Date.now() - startTime;
+    const remaining = Math.max(0, time_limit * 1000 - elapsedMs);
+    document.getElementById("timer").textContent = Math.ceil(remaining / 1000);
+
+    if (remaining <= 0) {
+        endTest();
+    }
+}
+
+function endTest() {
+    finished = true;
+    clearInterval(timerId);
+}
+
 buildPrompt();
 document.addEventListener("keydown", handle_key);
