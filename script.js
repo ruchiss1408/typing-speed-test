@@ -158,7 +158,10 @@ function handle_key(e) {
 
     const current = spans[position];
 
+    totalKeystrokes++;
+
     if (e.key === text[position]) {
+        correctKeystrokes++;
         current.classList.add("correct");
     }
     else {
@@ -173,6 +176,8 @@ function handle_key(e) {
     if (position < spans.length) {
         spans[position].classList.add("cursor");
     }
+
+    updateLiveStats();
 
 }
 
@@ -201,11 +206,21 @@ function tick() {
     if (remaining <= 0) {
         endTest();
     }
+    updateLiveStats();
 }
 
 function endTest() {
     finished = true;
     clearInterval(timerId);
+}
+
+function updateLiveStats() {
+    const elapsedMs = started ? Date.now() - startTime : 0;
+    const minutes = Math.max(elapsedMs, 1000) / 60000;
+    const correctChars = document.querySelectorAll("#prompt .char.correct, #prompt .correct").length;
+
+    document.getElementById("wpm").textContent = Math.round((correctChars / 5) / minutes);
+    document.getElementById("accuracy").textContent = (totalKeystrokes? Math.round((correctKeystrokes / totalKeystrokes) * 100): 100) + "%";
 }
 
 buildPrompt();
