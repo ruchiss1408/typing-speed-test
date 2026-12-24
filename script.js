@@ -14,7 +14,7 @@ function randomWords(count) {
     return words.join(" ");
 }
 
-let text = randomWords(50);
+let text = randomWords(30);
 
 //the box on the page that holds the letter spans
 const promptEl = document.getElementById("prompt");
