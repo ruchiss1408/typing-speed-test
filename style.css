@@ -1,4 +1,3 @@
-
 body {
   background: #52565d;
   color: #ffd6e8;
@@ -36,46 +35,67 @@ main {
 }
 
 @keyframes blink {
-  50% { opacity: 0; }
+  50% {
+    opacity: 0;
+  }
 }
 
 .snow-bg {
-   position: relative;
+  position: relative;
 }
 
 .snow-bg:after {
-   content: '';
-   display: block;
-   position: absolute;
-   z-index: 2;
-   top: 0;
-   left: 0;
-   right: 0;
-   bottom: 0;
-   pointer-events: none;
-   background-image: url('https://library.elementor.com/resources/christmas-snow-effect/s1.png'), url('https://library.elementor.com/resources/christmas-snow-effect/s2.png'), url('https://library.elementor.com/resources/christmas-snow-effect/s3.png');
-    animation: snow 10s linear infinite;
+  content: '';
+  display: block;
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  background-image: url('https://library.elementor.com/resources/christmas-snow-effect/s1.png'), url('https://library.elementor.com/resources/christmas-snow-effect/s2.png'), url('https://library.elementor.com/resources/christmas-snow-effect/s3.png');
+  animation: snow 10s linear infinite;
 }
 
 @keyframes snow {
- 0% {background-position: 0px 0px, 0px 0px, 0px 0px;}
- 50% {background-position: 500px 500px, 100px 200px, -100px 150px;}
- 100% {background-position: 500px 1000px, 200px 400px, -100px 300px;}
+  0% {
+    background-position: 0px 0px, 0px 0px, 0px 0px;
+  }
+
+  50% {
+    background-position: 500px 500px, 100px 200px, -100px 150px;
+  }
+
+  100% {
+    background-position: 500px 1000px, 200px 400px, -100px 300px;
+  }
 }
 
-.correct{
-    color: rgba(118, 255, 180, 0.658);
+.correct {
+  color: rgba(118, 255, 180, 0.658);
 }
 
-.wrong{
-    color: #ffa4a4;
+.wrong {
+  color: #ffa4a4;
 }
 
 .char.extra {
-    color: var(--wrong, #f87171);
-    text-decoration: underline;
+  color: var(--wrong, #f87171);
+  text-decoration: underline;
 }
 
 .extra {
-    color: #a0a0a0;
+  color: #a0a0a0;
+}
+
+.hidden {
+  display: none;
+}
+
+.results {
+  margin-top: 2rem;
+  padding: 1.5rem 2rem;
+  background: var(--panel, #2a2c31);
+  border-radius: 12px;
 }

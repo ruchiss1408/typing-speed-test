@@ -68,6 +68,10 @@ function buildPrompt() {
 
 function handle_key(e) {
 
+    if (finished) {
+        return;
+    }
+
     if (e.key === " ") {
         e.preventDefault();
 
@@ -121,6 +125,9 @@ function handle_key(e) {
         startTimer();
     }
 
+    if (position >= spans.length - 10) {
+        extendPrompt();
+    }
     // Extra letter: the user is still typing but has already filled this word
     // Extra letter: user has typed more letters than the word contains
     if (text[position] === " ") {
@@ -212,6 +219,19 @@ function tick() {
 function endTest() {
     finished = true;
     clearInterval(timerId);
+
+    const correctChars = document.querySelectorAll("#prompt .correct").length;
+    const mistakes = totalKeystrokes - correctKeystrokes;
+    const minutes = time_limit / 60;
+    const finalWpm = Math.round((correctChars / 5) / minutes);
+    const finalAccuracy = totalKeystrokes ? Math.round((correctKeystrokes / totalKeystrokes) * 100) : 100;
+
+    document.getElementById("finalWpm").textContent = finalWpm;
+    document.getElementById("finalAccuracy").textContent = finalAccuracy + "%";
+    document.getElementById("finalCorrect").textContent = correctChars;
+    document.getElementById("finalMistakes").textContent = mistakes;
+
+    document.getElementById("results").classList.remove("hidden");
 }
 
 function updateLiveStats() {
@@ -220,8 +240,64 @@ function updateLiveStats() {
     const correctChars = document.querySelectorAll("#prompt .char.correct, #prompt .correct").length;
 
     document.getElementById("wpm").textContent = Math.round((correctChars / 5) / minutes);
-    document.getElementById("accuracy").textContent = (totalKeystrokes? Math.round((correctKeystrokes / totalKeystrokes) * 100): 100) + "%";
+    document.getElementById("accuracy").textContent = (totalKeystrokes ? Math.round((correctKeystrokes / totalKeystrokes) * 100) : 100) + "%";
 }
 
+function extendPrompt() {
+    const moreWords = randomWords(30).split(" ");
+
+    //a separating space before the new batch
+    const spaceSpan = document.createElement("span");
+    spaceSpan.textContent = " ";
+    spans.push(spaceSpan);
+    promptEl.appendChild(spaceSpan);
+    text += " ";
+
+    moreWords.forEach((word, wordIndex) => {
+        const wordEl = document.createElement("span");
+        wordEl.classList.add("word");
+
+        word.split("").forEach((char) => {
+            const span = document.createElement("span");
+            span.textContent = char;
+            spans.push(span);
+            wordEl.appendChild(span);
+        });
+
+        promptEl.appendChild(wordEl);
+        text += word;
+
+        if (wordIndex < moreWords.length - 1) {
+            const sp = document.createElement("span");
+            sp.textContent = " ";
+            spans.push(sp);
+            promptEl.appendChild(sp);
+            text += " ";
+        }
+    });
+}
+function restartTest() {
+    clearInterval(timerId);
+
+    started = false;
+    finished = false;
+    totalKeystrokes = 0;
+    correctKeystrokes = 0;
+    position = 0;
+    spans.length = 0;
+
+    document.getElementById("timer").textContent = time_limit;
+    document.getElementById("wpm").textContent = 0;
+    document.getElementById("accuracy").textContent = "100%";
+    document.getElementById("results").classList.add("hidden");
+
+    promptEl.innerHTML = "";
+    text = randomWords(30);
+    buildPrompt();
+
+    promptEl.focus();
+}
+
+document.getElementById("restart").addEventListener("click", restartTest);
 buildPrompt();
 document.addEventListener("keydown", handle_key);

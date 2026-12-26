@@ -18,7 +18,19 @@
             <div><span class="label">Accuracy</span><span id="accuracy">100%</span></div>
         </div>
 
-        <div id="prompt"></div>
+        <div id="prompt">
+            <div id="prompt"></div>
+
+            <section id="results" class="results hidden">
+                <h2>Results</h2>
+                <p>WPM: <strong id="finalWpm"></strong></p>
+                <p>Accuracy: <strong id="finalAccuracy"></strong></p>
+                <p>Correct characters: <strong id="finalCorrect"></strong></p>
+                <p>Mistakes: <strong id="finalMistakes"></strong></p>
+            </section>
+
+            <button id="restart">Restart</button>
+        </div>
     </main>
     <script src="script.js"></script>
 </body>
