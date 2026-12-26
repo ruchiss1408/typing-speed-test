@@ -242,6 +242,8 @@ function endTest() {
     const history = JSON.parse(localStorage.getItem("typingHistory")) || [];
     history.push(result);
     localStorage.setItem("typingHistory", JSON.stringify(history));
+
+    showBestWpm();
 }
 
 function updateLiveStats() {
@@ -308,6 +310,20 @@ function restartTest() {
     promptEl.focus();
 }
 
+function showBestWpm() {
+    const history = JSON.parse(localStorage.getItem("typingHistory")) || [];
+
+    if (history.length === 0) {
+        document.getElementById("bestWpm").textContent = "";
+        return;
+    }
+
+    const wpms = history.map((result) => result.wpm);
+    const best = Math.max(...wpms);
+    document.getElementById("bestWpm").textContent = "Personal best: " + best + " WPM";
+}
+
 document.getElementById("restart").addEventListener("click", restartTest);
 buildPrompt();
+showBestWpm();
 document.addEventListener("keydown", handle_key);
