@@ -232,6 +232,16 @@ function endTest() {
     document.getElementById("finalMistakes").textContent = mistakes;
 
     document.getElementById("results").classList.remove("hidden");
+
+    const result = {
+        wpm: finalWpm,
+        accuracy: finalAccuracy,
+        date: Date.now()
+    };
+
+    const history = JSON.parse(localStorage.getItem("typingHistory")) || [];
+    history.push(result);
+    localStorage.setItem("typingHistory", JSON.stringify(history));
 }
 
 function updateLiveStats() {
