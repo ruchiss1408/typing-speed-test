@@ -323,6 +323,14 @@ function showBestWpm() {
     document.getElementById("bestWpm").textContent = "Personal best: " + best + " WPM";
 }
 
+function toggleTheme() {
+    const root = document.documentElement;
+    const isLight = root.dataset.theme === "light";
+    root.dataset.theme = isLight ? "dark" : "light";
+    document.getElementById("themeToggle").textContent = isLight ? "Light mode" : "Dark mode";
+}
+
+document.getElementById("themeToggle").addEventListener("click", toggleTheme);
 document.getElementById("restart").addEventListener("click", restartTest);
 buildPrompt();
 showBestWpm();
