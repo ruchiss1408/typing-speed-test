@@ -151,3 +151,8 @@ main {
   height: 450px;
   margin: 40px auto;
 }
+
+.duration-btn.active {
+  background: var(--cursor-color, #e2b714);
+  color: #000;
+}

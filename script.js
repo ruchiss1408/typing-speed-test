@@ -26,7 +26,7 @@ const spans = [];
 let position = 0;
 let totalKeystrokes = 0;
 
-const time_limit = 30; // seconds
+let time_limit = 30;
 let correctKeystrokes = 0;
 let started = false;
 let startTime = 0;
@@ -354,9 +354,25 @@ function renderHistoryChart() {
     });
 }
 
+function setDuration(seconds) {
+    time_limit = seconds;
+    document.querySelectorAll(".duration-btn").forEach((btn) => {
+        btn.classList.remove("active");
+    });
+
+    document.querySelector(`.duration-btn[data-duration="${seconds}"]`).classList.add("active");
+
+    restartTest();
+}
+
 document.getElementById("themeToggle").addEventListener("click", toggleTheme);
 document.getElementById("restart").addEventListener("click", restartTest);
 buildPrompt();
 showBestWpm();
 renderHistoryChart();
 document.addEventListener("keydown", handle_key);
+document.querySelectorAll(".duration-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+        setDuration(Number(btn.dataset.duration));
+    });
+});
