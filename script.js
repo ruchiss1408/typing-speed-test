@@ -236,7 +236,8 @@ function endTest() {
     const result = {
         wpm: finalWpm,
         accuracy: finalAccuracy,
-        date: Date.now()
+        date: Date.now(),
+        duration: time_limit
     };
 
     const history = JSON.parse(localStorage.getItem("typingHistory")) || [];
@@ -333,27 +334,32 @@ function toggleTheme() {
 
 function renderHistoryChart() {
     const history = JSON.parse(localStorage.getItem("typingHistory")) || [];
-    const labels = history.map((result, index) => "Test " + (index + 1));
-    const wpmData = history.map((result) => result.wpm);
+    const durations = [15, 30, 60];
+    const colors = { 15: "#4caf50", 30: "#e2b714", 60: "#2196f3" };
+    const datasets = durations.map((d) => {
+        const filtered = history.filter((result) => result.duration === d);
+        return {
+            label: "WPM-" + d,
+            data: filtered.map((result) => result.wpm),
+            borderColor: colors[d],
+            tension: 0.3
+        };
+    });
+
+    const maxLength = Math.max(...datasets.map((ds) => ds.data.length), 0);
+    const labels = Array.from({ length: maxLength }, (_, i) => "Test " + (i + 1));
     const canvas = document.getElementById("historyChart");
     if (window.historyChartInstance) {
         window.historyChartInstance.destroy();
     }
 
+
     window.historyChartInstance = new Chart(canvas, {
         type: "line",
-        data: {
-            labels: labels,
-            datasets: [{
-                label: "WPM",
-                data: wpmData,
-                borderColor: "#e2b714",
-                tension: 0.3
-            }]
-        }
+        data: { labels: labels, datasets: datasets },
+        options: { maintainAspectRatio: false }
     });
 }
-
 function setDuration(seconds) {
     time_limit = seconds;
     document.querySelectorAll(".duration-btn").forEach((btn) => {
