@@ -5,13 +5,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Typing speed test</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body class="snow-bg">
     <main class="app">
-        <h1>Typing speed test (monkeytype)</h1>
-
+        <h1>Typing speed test</h1>
         <p id="bestWpm"></p>
 
         <div class="stats">
@@ -32,6 +32,9 @@
             </section>
             <button id="restart">Restart</button>
             <button id="themeToggle">Light mode</button>
+        </div>
+        <div class="chart-container">
+            <canvas id="historyChart"></canvas>
         </div>
     </main>
     <script src="script.js"></script>

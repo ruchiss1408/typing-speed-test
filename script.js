@@ -244,6 +244,7 @@ function endTest() {
     localStorage.setItem("typingHistory", JSON.stringify(history));
 
     showBestWpm();
+    renderHistoryChart();
 }
 
 function updateLiveStats() {
@@ -330,8 +331,32 @@ function toggleTheme() {
     document.getElementById("themeToggle").textContent = isLight ? "Light mode" : "Dark mode";
 }
 
+function renderHistoryChart() {
+    const history = JSON.parse(localStorage.getItem("typingHistory")) || [];
+    const labels = history.map((result, index) => "Test " + (index + 1));
+    const wpmData = history.map((result) => result.wpm);
+    const canvas = document.getElementById("historyChart");
+    if (window.historyChartInstance) {
+        window.historyChartInstance.destroy();
+    }
+
+    window.historyChartInstance = new Chart(canvas, {
+        type: "line",
+        data: {
+            labels: labels,
+            datasets: [{
+                label: "WPM",
+                data: wpmData,
+                borderColor: "#e2b714",
+                tension: 0.3
+            }]
+        }
+    });
+}
+
 document.getElementById("themeToggle").addEventListener("click", toggleTheme);
 document.getElementById("restart").addEventListener("click", restartTest);
 buildPrompt();
 showBestWpm();
+renderHistoryChart();
 document.addEventListener("keydown", handle_key);
