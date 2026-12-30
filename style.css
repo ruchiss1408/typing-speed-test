@@ -174,17 +174,11 @@ h1 {
   pointer-events: none;
   background-color: #14141f;
   background-image:
-  
     radial-gradient(circle 200px at 85% 15%, #fdf6e3 0%, #fdf6e3 55%, rgba(253, 246, 227, 0.35) 70%, transparent 100%),
-    radial-gradient(3px 3px at 20% 30%, #fff, transparent),
-    radial-gradient(3px 3px at 40% 70%, #fff, transparent),
-    radial-gradient(2.5px 2.5px at 60% 15%, #fff, transparent),
-    radial-gradient(2.5px 2.5px at 30% 50%, #fff, transparent),
-    radial-gradient(3px 3px at 10% 80%, #fff, transparent),
-    radial-gradient(2.5px 2.5px at 70% 60%, #fff, transparent),
-    radial-gradient(3px 3px at 90% 70%, #fff, transparent),
-    radial-gradient(2px 2px at 50% 85%, #fff, transparent),
-    radial-gradient(2.5px 2.5px at 15% 10%, #fff, transparent);
+    url('https://i.pinimg.com/736x/3a/35/10/3a35104d06b19c829d974bd3f4d34f66.jpg');
+  background-size: auto, cover;
+  background-position: center, center;
+  background-repeat: no-repeat, no-repeat;
   filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.7));
 }
 
@@ -338,9 +332,10 @@ h1 {
   display: none;
 }
 
+/* 
 .night-bg::before {
   animation: twinkle 3s ease-in-out infinite alternate;
-}
+} */
 
 @keyframes twinkle {
   from {
