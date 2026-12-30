@@ -36,9 +36,64 @@ main {
   z-index: 2;
 }
 
+h1 {
+  font-size: 2.2rem;
+  margin-bottom: 0.3rem;
+}
+
+#bestWpm {
+  color: var(--cursor-color);
+  font-size: 0.95rem;
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+}
+
+.stats {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  margin-bottom: 1.5rem;
+  font-size: 1.1rem;
+}
+
+.stats .label {
+  color: var(--extra);
+  margin-right: 0.4rem;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.duration-buttons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.duration-btn {
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--extra);
+  border-radius: 6px;
+  padding: 0.3rem 0.7rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.duration-btn:hover {
+  border-color: var(--cursor-color);
+}
+
+
 #prompt {
   font-size: 1.8em;
   line-height: 1.6;
+  background: var(--panel);
+  padding: 1.5rem 2rem;
+  border-radius: 12px;
+  margin-bottom: 1.5rem;
+  min-height: 3.2em;
+  letter-spacing: 0.02em;
 }
 
 .cursor {
@@ -123,6 +178,30 @@ main {
 
 [data-theme="light"] .night-bg::before {
   display: none;
+}
+
+#restart,
+#themeToggle {
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--extra);
+  border-radius: 6px;
+  padding: 0.5rem 1.2rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+  margin-top: 1rem;
+  margin-right: 0.5rem;
+}
+
+#restart:hover,
+#themeToggle:hover {
+  border-color: var(--cursor-color);
+}
+
+#restart:active,
+#themeToggle:active {
+  transform: scale(0.97);
 }
 
 .correct {
