@@ -1,21 +1,21 @@
 :root {
   --bg: #52565d;
   --text: #ffd6e8;
-  --cursor-color: #f6c4e4;
+  --cursor-color: #eea1d2;
   --correct: rgba(118, 255, 180, 0.658);
   --wrong: #ffa4a4;
-  --extra: #a0a0a0;
-  --panel: #2a2c31;
+  --extra: #989898;
+  --panel: #25272b;
 }
 
 [data-theme="light"] {
   --bg: #bfe3f7;
-  --text: #2c2e31;
-  --cursor-color: #d97706;
-  --correct: #15803d;
-  --wrong: #dc2626;
-  --extra: #9a9ca1;
-  --panel: #ffffff;
+  --text: #002f74;
+  --cursor-color: #5d82c891;
+  --correct: #4da46d;
+  --wrong: #ff7070;
+  --extra: #4e4e4e;
+  --panel: #d1d4e6;
 }
 
 [data-theme="light"] body {
@@ -162,6 +162,7 @@ h1 {
     background-position: 500px 1000px, 200px 400px, -100px 300px;
   }
 }
+
 
 .night-bg::before {
   content: '';
